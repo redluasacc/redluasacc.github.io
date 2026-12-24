@@ -46,7 +46,6 @@ body {
 }
 
 a { color: inherit; text-decoration: none; }
-
 button { font: inherit; }
 
 #world {
@@ -54,15 +53,57 @@ button { font: inherit; }
   inset: 0;
   width: 100%;
   height: 100%;
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
   opacity: .8;
+}
+
+/* EARTH BACKGROUND */
+.earth-backdrop {
+  position: fixed;
+  z-index: 0;
+  width: min(88vw, 1050px);
+  aspect-ratio: 1;
+  top: -100px;
+  right: -260px;
+  border-radius: 50%;
+  pointer-events: none;
+
+  background-image:
+    url("https://assets.science.nasa.gov/content/dam/science/cds/svs/a030000/a030000/a030002/npp.jpg");
+  background-size: cover;
+  background-position: center;
+
+  opacity: .25;
+  mix-blend-mode: screen;
+  filter: saturate(.85) contrast(1.15);
+
+  animation: earth-drift 100s linear infinite;
+}
+
+.earth-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    transparent 48%,
+    rgba(255,73,61,.12) 65%,
+    transparent 76%
+  );
+  filter: blur(25px);
+}
+
+@keyframes earth-drift {
+  from { transform: rotate(0deg) scale(1); }
+  to { transform: rotate(360deg) scale(1); }
 }
 
 .grain {
   position: fixed;
   inset: -50%;
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
   opacity: .055;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E");
@@ -79,7 +120,7 @@ button { font: inherit; }
 
 .site {
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
 .wrap {
@@ -593,25 +634,64 @@ footer {
 
 @media (max-width: 720px) {
   .wrap { width: calc(100% - 38px); }
+
   header { height: 70px; }
+
   nav { gap: 15px; }
   nav a { font-size: 10px; }
+
   .hero { min-height: 600px; padding: 90px 0; }
+
   .hero h1 { font-size: clamp(67px, 17vw, 110px); }
   .hero h1 .second { margin-left: 5%; }
-  .hero-bottom { align-items: start; flex-direction: column; }
+
+  .hero-bottom {
+    align-items: start;
+    flex-direction: column;
+  }
+
   .hero-side { text-align: left; }
+
   section.content-section { padding: 90px 0; }
+
   .section-heading { margin-bottom: 42px; }
-  .about-grid { grid-template-columns: 1fr; gap: 35px; }
-  .project { padding: 28px; min-height: 370px; }
+
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .project {
+    padding: 28px;
+    min-height: 370px;
+  }
+
   .project-bottom { align-items: start; }
+
   .interests { grid-template-columns: 1fr 1fr; }
-  .interest { padding: 22px; min-height: 160px; }
+
+  .interest {
+    padding: 22px;
+    min-height: 160px;
+  }
+
   .social-link { flex-wrap: wrap; }
-  .social-handle { order: 3; width: 100%; }
+
+  .social-handle {
+    order: 3;
+    width: 100%;
+  }
+
   .contact { padding: 90px 0; }
+
   footer { flex-direction: column; }
+
+  .earth-backdrop {
+    width: 125vw;
+    right: -65vw;
+    top: 80px;
+    opacity: .17;
+  }
 }
 
 @media (max-width: 390px) {
@@ -620,7 +700,6 @@ footer {
   .interests { grid-template-columns: 1fr; }
 }
 
-/* Respect reduced-motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: .01ms !important;
@@ -633,7 +712,9 @@ footer {
 </head>
 
 <body>
+
 <canvas id="world" aria-hidden="true"></canvas>
+<div class="earth-backdrop" aria-hidden="true"></div>
 <div class="grain" aria-hidden="true"></div>
 
 <div class="site">
@@ -672,6 +753,7 @@ footer {
               hey, i'm <strong>RedLua.</strong> i make things, break things,
               experiment, and occasionally wonder why something worked.
             </p>
+
             <a href="#about" class="scroll-note">
               <span class="scroll-line"></span>
               get to know me
@@ -696,6 +778,7 @@ footer {
   </div>
 
   <div class="wrap">
+
     <section class="content-section" id="about">
       <div class="section-heading reveal">
         <h2>A little about me.</h2>
@@ -721,10 +804,7 @@ footer {
             <span>name</span>
             <span>RedLua</span>
           </div>
-          <div class="detail-line">
-            <span>outside the screen</span>
-            <span>Judo</span>
-          </div>
+
           <div class="detail-line">
             <span>online</span>
             <span>usually around</span>
@@ -739,10 +819,16 @@ footer {
         <span class="section-index">02 / PROJECTS</span>
       </div>
 
-      <a class="project reveal" href="https://redluasacc.github.io/AquaStrap/" target="_blank" rel="noopener noreferrer">
+      <a class="project reveal"
+         href="https://redluasacc.github.io/AquaStrap/"
+         target="_blank"
+         rel="noopener noreferrer">
+
         <div class="project-top">
           <div class="project-label">FEATURED PROJECT / 001</div>
+
           <h3>AquaStrap<span style="color:var(--red)">.</span></h3>
+
           <p class="project-description">
             A Linux FastFlag editor and Roblox launcher project.
             One of the things I've been building and putting out into the world.
@@ -755,6 +841,7 @@ footer {
             <span>Roblox</span>
             <span>Open source</span>
           </div>
+
           <span class="arrow-button" aria-hidden="true">↗</span>
         </div>
       </a>
@@ -794,36 +881,54 @@ footer {
       </div>
 
       <div class="social-list reveal">
-        <a class="social-link" href="https://github.com/whitehatap1x-tech" target="_blank" rel="noopener noreferrer">
+
+        <a class="social-link"
+           href="https://github.com/whitehatap1x-tech"
+           target="_blank"
+           rel="noopener noreferrer">
           <span class="social-name">GitHub</span>
           <span class="social-handle">whitehatap1x-tech</span>
           <span class="social-arrow">↗</span>
         </a>
 
-        <a class="social-link" href="https://www.roblox.com/users/8826149893/profile" target="_blank" rel="noopener noreferrer">
+        <a class="social-link"
+           href="https://www.roblox.com/users/8826149893/profile"
+           target="_blank"
+           rel="noopener noreferrer">
           <span class="social-name">Roblox</span>
           <span class="social-handle">my profile</span>
           <span class="social-arrow">↗</span>
         </a>
 
-        <a class="social-link" href="https://www.tiktok.com/@theprojecst" target="_blank" rel="noopener noreferrer">
+        <a class="social-link"
+           href="https://www.tiktok.com/@theprojecst"
+           target="_blank"
+           rel="noopener noreferrer">
           <span class="social-name">TikTok</span>
           <span class="social-handle">@theprojecst</span>
           <span class="social-arrow">↗</span>
         </a>
 
-        <a class="social-link" href="https://discord.com/users/" target="_blank" rel="noopener noreferrer" id="discord-link">
+        <a class="social-link" href="#" id="discord-link">
           <span class="social-name">Discord</span>
           <span class="social-handle">@redlua / @marius.lua</span>
           <span class="social-arrow">↗</span>
         </a>
+
       </div>
     </section>
 
     <section class="contact" id="contact">
       <div class="eyebrow mono reveal">THAT'S PRETTY MUCH IT</div>
-      <h2 class="reveal">You've made it<br>this <em>far.</em></h2>
-      <a class="primary-button reveal" href="https://github.com/whitehatap1x-tech" target="_blank" rel="noopener noreferrer">
+
+      <h2 class="reveal">
+        You've made it<br>this <em>far.</em>
+      </h2>
+
+      <a class="primary-button reveal"
+         href="https://github.com/whitehatap1x-tech"
+         target="_blank"
+         rel="noopener noreferrer">
         COME SAY HI <span>↗</span>
       </a>
     </section>
@@ -833,6 +938,7 @@ footer {
       <span>MADE WITH A KEYBOARD AND QUESTIONABLE SLEEP SCHEDULE</span>
       <span>END OF PAGE — FOR NOW.</span>
     </footer>
+
   </div>
 </div>
 
@@ -840,28 +946,37 @@ footer {
 (() => {
   const canvas = document.getElementById("world");
   const ctx = canvas.getContext("2d", { alpha: true });
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const reducedMotion =
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let width = 0;
   let height = 0;
   let dpr = 1;
+
   let mouse = { x: -1000, y: -1000 };
   let smoothMouse = { x: -1000, y: -1000 };
+
   let particles = [];
-  let animationId;
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
+
     width = window.innerWidth;
     height = window.innerHeight;
 
     canvas.width = width * dpr;
     canvas.height = height * dpr;
+
     canvas.style.width = width + "px";
     canvas.style.height = height + "px";
+
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    const count = Math.min(75, Math.max(25, Math.floor(width * height / 18000)));
+    const count = Math.min(
+      75,
+      Math.max(25, Math.floor(width * height / 18000))
+    );
 
     particles = Array.from({ length: count }, () => ({
       x: Math.random() * width,
@@ -881,12 +996,17 @@ footer {
     smoothMouse.x += (mouse.x - smoothMouse.x) * .035;
     smoothMouse.y += (mouse.y - smoothMouse.y) * .035;
 
-    // Soft ambient red glow that follows the pointer.
+    // Pointer-following atmospheric glow.
     if (smoothMouse.x > -500) {
       const glow = ctx.createRadialGradient(
-        smoothMouse.x, smoothMouse.y, 0,
-        smoothMouse.x, smoothMouse.y, 300
+        smoothMouse.x,
+        smoothMouse.y,
+        0,
+        smoothMouse.x,
+        smoothMouse.y,
+        300
       );
+
       glow.addColorStop(0, "rgba(255,73,61,0.075)");
       glow.addColorStop(1, "rgba(255,73,61,0)");
 
@@ -894,17 +1014,22 @@ footer {
       ctx.fillRect(0, 0, width, height);
     }
 
-    // Slowly moving atmospheric light.
+    // Ambient moving light.
     const glowX = width * (.5 + Math.sin(t) * .25);
     const glowY = height * (.45 + Math.cos(t * .7) * .2);
-    const ambient = ctx.createRadialGradient(glowX, glowY, 0, glowX, glowY, width * .55);
+
+    const ambient = ctx.createRadialGradient(
+      glowX, glowY, 0,
+      glowX, glowY, width * .55
+    );
+
     ambient.addColorStop(0, "rgba(150,40,30,0.075)");
     ambient.addColorStop(1, "rgba(150,40,30,0)");
 
     ctx.fillStyle = ambient;
     ctx.fillRect(0, 0, width, height);
 
-    // Flowing organic contour lines.
+    // Flowing atmospheric lines.
     ctx.lineWidth = 1;
 
     for (let line = 0; line < 11; line++) {
@@ -956,26 +1081,33 @@ footer {
       ctx.fill();
     }
 
-    // Fine connecting lines.
+    // Connecting particle lines.
     for (let i = 0; i < particles.length; i++) {
       for (let j = i + 1; j < particles.length; j++) {
         const a = particles[i];
         const b = particles[j];
+
         const dx = a.x - b.x;
         const dy = a.y - b.y;
+
         const distance = Math.sqrt(dx * dx + dy * dy);
 
         if (distance < 105) {
           ctx.beginPath();
           ctx.moveTo(a.x, a.y);
           ctx.lineTo(b.x, b.y);
-          ctx.strokeStyle = `rgba(255,100,85,${.055 * (1 - distance / 105)})`;
+
+          ctx.strokeStyle =
+            `rgba(255,100,85,${.055 * (1 - distance / 105)})`;
+
           ctx.stroke();
         }
       }
     }
 
-    if (!reducedMotion) animationId = requestAnimationFrame(draw);
+    if (!reducedMotion) {
+      requestAnimationFrame(draw);
+    }
   }
 
   window.addEventListener("resize", resize);
@@ -993,9 +1125,9 @@ footer {
   resize();
 
   if (reducedMotion) draw(0);
-  else animationId = requestAnimationFrame(draw);
+  else requestAnimationFrame(draw);
 
-  // Reveal elements as they enter the screen.
+  // Scroll reveal animations.
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -1005,17 +1137,24 @@ footer {
     });
   }, { threshold: .12 });
 
-  document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+  document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+  });
 
-  // Magnetic movement on the main call-to-action.
-  if (!reducedMotion && window.matchMedia("(pointer:fine)").matches) {
+  // Magnetic button movement.
+  if (
+    !reducedMotion &&
+    window.matchMedia("(pointer:fine)").matches
+  ) {
     document.querySelectorAll(".primary-button").forEach(button => {
       button.addEventListener("pointermove", event => {
         const rect = button.getBoundingClientRect();
+
         const x = event.clientX - rect.left - rect.width / 2;
         const y = event.clientY - rect.top - rect.height / 2;
 
-        button.style.transform = `translate(${x * .08}px, ${y * .12 - 3}px)`;
+        button.style.transform =
+          `translate(${x * .08}px, ${y * .12 - 3}px)`;
       });
 
       button.addEventListener("pointerleave", () => {
@@ -1024,18 +1163,26 @@ footer {
     });
   }
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+  // Automatic copyright year.
+  document.getElementById("year").textContent =
+    new Date().getFullYear();
 
-  // Discord usernames are displayed as provided.
-  // A Discord username alone isn't a reliable profile URL.
+  // Discord: copy username rather than using an unreliable profile URL.
   document.getElementById("discord-link").addEventListener("click", event => {
     event.preventDefault();
+
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard.writeText("@redlua").then(() => {
-        const label = event.currentTarget.querySelector(".social-handle");
+        const label =
+          event.currentTarget.querySelector(".social-handle");
+
         const original = label.textContent;
+
         label.textContent = "copied @redlua!";
-        setTimeout(() => label.textContent = original, 1800);
+
+        setTimeout(() => {
+          label.textContent = original;
+        }, 1800);
       }).catch(() => {
         window.open("https://discord.com/app", "_blank", "noopener");
       });
@@ -1045,5 +1192,6 @@ footer {
   });
 })();
 </script>
+
 </body>
 </html>
